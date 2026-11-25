@@ -1,0 +1,26 @@
+# Private credentials and local account setup
+.env
+.env.*
+!.env.example
+private/
+
+# Local runtime, database, user uploads, and generated test data
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+instance/
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+static/uploads/
+tmp/
+output/
+*.log
+
+# OS/editor files
+.DS_Store
+Thumbs.db
+.vscode/
