@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% from 'macros.html' import icon, badge, status, csrf_field with context %}
+{% block title %}Delete complaint{% endblock %}
+{% block breadcrumb %}Delete complaint / {{ item.ticket }}{% endblock %}
+{% block content %}
+<a class="back-link" href="{{ url_for('citizen.detail', ticket=item.ticket) }}">← Back to your complaint</a>
+<div class="page-heading"><div><span class="eyebrow">MANAGE YOUR REPORT</span><h1>Delete this complaint?</h1><p>Review the report below before removing it from the board.</p></div></div>
+<section class="panel padded delete-complaint-panel">
+  <div class="delete-complaint-icon">{{ icon('trash') }}</div>
+  <div class="delete-report-summary"><span class="ticket-line">{{ item.ticket }}</span><h2>{{ item.title }}</h2><p>{{ item.area.name }} · {{ item.category }}</p><div class="delete-report-badges">{{ badge(item) }}{{ status(item) }}</div></div>
+  <div class="delete-consequences"><p>This complaint will disappear from your complaints, the community board, and area reports. Its activity record stays on file.</p>{% if item.merged_reports|rejectattr('status', 'equalto', 'deleted')|list %}<p>Other users’ linked complaints will continue as separate reports so their issues remain with the area team.</p>{% elif item.merged_into_id %}<p>The shared complaint will stay available for the other people who reported it.</p>{% endif %}</div>
+  <form method="post" class="form-stack">
+    {{ csrf_field() }}
+    <label class="checkbox-label delete-confirmation"><input type="checkbox" name="confirm_delete" value="yes" required><span>I understand and want to delete this complaint.</span></label>
+    <div class="form-actions"><a class="button secondary" href="{{ url_for('citizen.detail', ticket=item.ticket) }}">Cancel</a><button class="button danger" type="submit">{{ icon('trash') }} Delete complaint</button></div>
+  </form>
+</section>
+{% endblock %}

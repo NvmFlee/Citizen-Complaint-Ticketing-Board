@@ -1,8 +1,10 @@
 # Citizen Complaint Board
 
-A working Flask web application for Ghaziabad and ABES Campus. Citizens report local issues, area admins manage their area's queue, and a Super Admin approves admins and reviews escalations. The site uses the supplied rounded dark design with cyan actions, violet AI indicators, and green confirmed fixes. The interface is English.
+A working Flask web application for Ghaziabad and ABES Campus. Citizens report local issues, area admins manage their area's queue, and a Super Admin approves admins and reviews escalations. The original dark design and its elements are retained, with calmer spacing, neutral gray/white text, blue-violet theme/motion accents (`#8654f5`), and lavender highlights (`#b69bff`). Primary CTA buttons use bright ice-blue fills (`#a9c5ff`), dark labels (`#10162b`), a lighter hover fill (`#c4d7ff`), and visible keyboard focus. The interface is English.
 
-The PPT is deferred at the user's request.
+The faculty presentation is at `output/presentation/Citizen_Complaint_Board.pptx`. It has exactly 10 widescreen slides in the requested red/cream/gold style, editable team-name spaces, speaker notes, and nine Morph transitions at 1.5 seconds. Open it in desktop PowerPoint and press F5; titles, text, cards, and decorative motion start automatically, and clicking advances slides. Cloud, flower, fan, and ribbon sweeps combine Morph with automatic motion-path effects. Older PowerPoint versions use Zoom/Fade fallbacks. Hinglish is labelled planned and the current AI fallback is disclosed.
+
+The 100-second silent website preview is at `output/website-preview/citizenboard-website-preview.mp4`, with a smaller copy in the same folder.
 
 ## Start the project on this laptop
 
@@ -39,6 +41,7 @@ Initial credentials are stored only in `private/initial-logins.md`, which is exc
 - Citizen and admin registration, hashed passwords, Gmail OTP, expiry, attempt lockout, resend limits, secure session cookies, and CSRF protection.
 - Citizen dashboard, complaint form, category selection, Ghaziabad area selection, ABES campus parts, map pin, English voice input when the browser supports it, and validated/re-encoded local photo uploads.
 - Complaint tickets, filtering, timelines, priority labels and reasons, community support votes, and in-site notifications.
+- Citizens can edit their own unmerged complaints, update their issue photos, and delete their own reports after confirmation. Changed details are reassessed and recorded; editing a completed report reopens it for review. Deletion removes a report from normal views and statistics while retaining its activity record. Other users’ linked reports continue independently when a primary complaint is deleted.
 - Area-specific admin queue, critical-issue strip, progress notes, after-fix photos, citizen confirmation and reopening.
 - Admin priority overrides with recorded reasons; emergency complaints remain at least 90/100 and show 112.
 - Duplicate suggestions and explicit admin merging, retaining original tickets and access for every linked reporter. The primary reporter confirms the shared outcome.
@@ -48,6 +51,16 @@ Initial credentials are stored only in `private/initial-logins.md`, which is exc
 - Hourly age refresh and overdue escalation while the application is running. Background email delivery handles real account notifications; sample incidents never generate real email.
 - Photo consistency checks through the configured image-capable model, with an explicit unavailable state when the provider cannot process images.
 - Responsive desktop/mobile layouts, local fonts/libraries, keyboard focus, labelled form controls, and a print-friendly area report.
+
+## Design and motion
+
+The light crowd-hero revision was reverted at the user's request. The original Community Pulse panel, database statistics, coverage strip, feature sections, sidebar guidance, dashboard side cards, community cards, always-visible admin brief/chart panels, complaint-form controls and map, and visible priority-score factors are retained. Calmer surfaces and spacing reduce visual competition without removing those elements.
+
+The home motion layer follows the supplied video’s 3D visual direction: floating geometry, a shaded flowing ribbon, and a glass hourglass. It uses free Three.js 0.170.0 served from the locally cached files in `static/vendor/`. Rendering is done in the browser and does not make paid API calls.
+
+`static/js/motion.js` adds scroll reveals, exact-value counter transitions, and the pause/resume control. Counters animate values already rendered by the server; they do not invent live reports or resolutions. `static/js/motion-3d.js` supplies the decorative 3D scenes. Reduced-motion preferences and the motion pause control keep the site usable without continuous animation.
+
+The original page content and database values are server-rendered before JavaScript runs. With JavaScript disabled, the original text, metrics, feature sections, links, and form submission remain available; decorative motion is skipped. Interactive maps, charts, and browser speech recognition still require JavaScript. A missing WebGL capability must not hide the core page content. Final verification of the upgraded 3D scenes is recorded separately after visual QA.
 
 ## Integration status on the build machine
 
@@ -88,6 +101,8 @@ py -3 -m venv .venv
 
 The setup/seed scripts are idempotent and do not change existing passwords or duplicate sample records. Maps need internet access for OpenStreetMap tiles; form submission also works without a map pin. Browser speech recognition may need microphone permission and internet access. No paid map, chart, database, storage, hosting, or domain service is required.
 
+The source package includes the local Three.js runtime and licence. No React runtime, 21st account, Node build step, or regeneration of the inactive light-design illustrations is required to run the application.
+
 ## Demonstration walkthrough
 
 1. Open the home page. The statistics include 12 invented complaints and are marked as demonstration data.
@@ -108,7 +123,7 @@ Do not describe sample records as real civic incidents or describe keyword resul
 
 Tests use isolated temporary databases and mocked/disabled external services. They do not send email, consume AI credits, or modify the demo database. They cover account approval, role isolation, database area isolation, OTP expiry/lockout/reuse, CSRF, password hashing, image validation, rate limits, protected audit logs, support uniqueness, citizen-only closure, reopening, fallback/emergency scores, ageing, idempotent escalation, merging/access, daily-brief caching, response validation, and template rendering.
 
-The developer browser check captures the public, citizen, and Super Admin pages at desktop and mobile sizes and checks HTTP status, JavaScript errors, and horizontal overflow. It uses local signed test sessions through a command-line script with filesystem access, not a bypass route. It performs read-only page checks and does not click AI buttons or send mail. Screenshots and results are saved in `tmp/screenshots`. To run it, supply a local Playwright module through `CCB_PLAYWRIGHT_MODULE` or install Playwright separately in a developer environment; it is not a runtime dependency.
+`scripts/browser_check.cjs` captures the public, citizen, and Super Admin pages at desktop and mobile sizes using static reduced-motion screenshots, and checks HTTP status, JavaScript errors, and horizontal overflow. `scripts/browser_motion_check.cjs` is the additional motion-layer check for animation controls and fallback behaviour; the upgraded 3D scenes require their own final visual verification. These developer checks use local signed test sessions through a command-line script with filesystem access, not a bypass route. Read-only page/motion checks do not click AI buttons or send mail. Screenshots and results are saved in `tmp/screenshots`. To run them, supply a local Playwright module through `CCB_PLAYWRIGHT_MODULE` or install Playwright separately in a developer environment; Playwright is not an application runtime dependency.
 
 ## Files and storage
 
@@ -116,6 +131,8 @@ The developer browser check captures the public, citizen, and Super Admin pages 
 - `routes/`: public, account, citizen, admin, Super Admin, and API routes.
 - `services/`: priority engine, email OTP, uploads, regions, duplicates, workflow, and background refresh.
 - `templates/`, `static/`: shared design and browser enhancements.
+- `static/js/motion.js`, `static/js/motion-3d.js`: vanilla browser motion controls, transitions, and Three.js scenes.
+- `static/vendor/`: locally cached browser libraries and fonts, including Three.js and `three-LICENSE.txt`.
 - `instance/complaints.db`, `instance/uploads/`: private local records and uploaded images.
 - `private/`: local session key, generated initial logins, and build-request counters.
 - `tests/`: isolated regression tests.

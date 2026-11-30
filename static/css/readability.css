@@ -1,0 +1,37 @@
+/* Readable workspace labels alongside the compact technical metadata. */
+.sidebar{overflow-y:auto}
+@media (min-width:761px){
+ .app-layout .nav-link{font-size:12px;min-height:43px}
+ .app-layout .workspace-label{font-size:11px}
+ .app-layout .breadcrumb{font-size:11px}
+ .app-layout .page-heading p{font-size:12px}
+ .app-layout .stat-label{font-size:11px}
+ .app-layout .row-main h3{font-size:13px}
+ .app-layout .row-meta{font-size:10px}
+ .app-layout .ticket-line{font-size:9px}
+ .app-layout .row-trailing .badge{font-size:10px}
+ .app-layout .status{font-size:9px}
+ .app-layout .sample-tag{font-size:8px}
+ .app-layout .panel-heading span{font-size:10px}
+ .app-layout .panel-heading .text-link{font-size:11px}
+ .app-layout .form-section-title p{font-size:10px}
+ .app-layout label{font-size:12px}
+ .app-layout .field-hint{font-size:10px}
+ .app-layout .complaint-description{font-size:13px}
+ .app-layout .priority-card>p{font-size:11px}
+ .app-layout .community-card>h3{font-size:13px}
+ .app-layout .community-card-footer{font-size:9px}
+ .app-layout .brief-panel>p{font-size:11px}
+ .app-layout .action-card p,.app-layout .mini-panel p{font-size:11px}
+ .app-layout .score-factors>div{font-size:10px}
+ .app-layout .score-factors strong{font-size:9px}
+ .app-layout .timeline li p{font-size:12px}
+ .app-layout .timeline-title time{font-size:9px}
+ .app-layout .timeline-actor{font-size:9px}
+}
+@media(min-width:761px) and (max-width:1190px){
+ .app-layout .row-main h3{font-size:12px}
+ .app-layout .row-meta{font-size:9px}
+ .app-layout .row-trailing .badge{font-size:9px}
+ .app-layout .nav-link{font-size:11px}
+}

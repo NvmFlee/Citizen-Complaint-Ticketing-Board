@@ -1,0 +1,25 @@
+{% macro icon(name, cls='') -%}
+<svg class="icon {{ cls }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-{{ name }}"/></svg>
+{%- endmacro %}
+
+{% macro badge(item) -%}<span class="badge priority-{{ item.priority_label|lower }}"><span class="badge-dot"></span>{{ item.priority_label }} <span class="badge-score">{{ item.priority_score|round|int }}</span></span>{%- endmacro %}
+{% macro status(item) -%}<span class="status status-{{ item.status }}">{{ statuses[item.status] }}</span>{%- endmacro %}
+{% macro sample(item) -%}{% if item.is_sample %}<span class="sample-tag">SAMPLE</span>{% endif %}{%- endmacro %}
+
+{% macro complaint_row(item, show_area=true) -%}
+<a class="complaint-row" href="{{ url_for('citizen.detail', ticket=item.ticket) }}">
+  <div class="category-icon cat-{{ item.category|lower|replace(' ', '-') }}">{{ icon('water' if item.category == 'Water Supply' else 'bolt' if item.category == 'Electricity' else 'road' if item.category == 'Roads' else 'shield' if item.category == 'Public Safety' else 'pin') }}</div>
+  <div class="row-main"><div class="ticket-line"><span>{{ item.ticket }}</span>{{ sample(item) }}</div><h3>{{ item.title }}</h3><div class="row-meta">{% if show_area %}{{ item.area.name }} <span>·</span>{% endif %} {{ item.category }} <span>·</span> {{ item.created_at|relative }}</div></div>
+  <div class="row-trailing">{{ badge(item) }}{{ status(item) }}</div>{{ icon('arrow', 'row-arrow') }}
+</a>
+{%- endmacro %}
+
+{% macro pager(p) -%}
+{% if p.pages > 1 %}<div class="pagination"><span>Page {{ p.page }} of {{ p.pages }} · {{ p.total }} results</span><div>{% if p.has_prev %}<a class="button secondary small" href="{{ request.path }}?{{ query_with_page(p.prev_num) }}">Previous</a>{% endif %}{% if p.has_next %}<a class="button secondary small" href="{{ request.path }}?{{ query_with_page(p.next_num) }}">Next {{ icon('arrow') }}</a>{% endif %}</div></div>{% endif %}
+{%- endmacro %}
+
+{% macro empty(title, text, link='', label='') -%}
+<div class="empty-state"><span class="empty-icon">{{ icon('inbox') }}</span><h3>{{ title }}</h3><p>{{ text }}</p>{% if link %}<a class="button secondary" href="{{ link }}">{{ label }} {{ icon('arrow') }}</a>{% endif %}</div>
+{%- endmacro %}
+
+{% macro csrf_field() -%}<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">{%- endmacro %}

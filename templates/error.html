@@ -1,0 +1,2 @@
+{% extends 'base.html' %}{% from 'macros.html' import icon with context %}{% block title %}{{ code }}{% endblock %}
+{% block content %}<section class="error-page"><span class="error-number">{{ code }}</span><h1>{{ 'A page we couldn’t find.' if code == 404 else 'Let’s try that again.' }}</h1><p>{{ description }}</p><a class="button primary" href="{{ url_for('public.home') }}">Back to home {{ icon('arrow') }}</a></section>{% endblock %}
